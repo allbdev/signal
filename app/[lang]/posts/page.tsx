@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/posts">): 
     path: routes.posts(lang),
     alternates: localeAlternates(routes.posts),
     image: routes.pageOgImage(lang, "posts"),
+    markdown: routes.pageMarkdown(lang, "posts"),
   });
 }
 

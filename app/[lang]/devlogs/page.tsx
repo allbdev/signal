@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/devlogs">)
     path: routes.devlogs(lang),
     alternates: localeAlternates(routes.devlogs),
     image: routes.pageOgImage(lang, "devlogs"),
+    markdown: routes.pageMarkdown(lang, "devlogs"),
   });
 }
 

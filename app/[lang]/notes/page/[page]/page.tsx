@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/notes/page
     path: routes.notesPage(parsed.locale, parsed.page),
     alternates: localeAlternates((l) => routes.notesPage(l, parsed.page)),
     image: routes.pageOgImage(parsed.locale, "notes"),
+    markdown: routes.pageMarkdown(parsed.locale, "notes"),
   });
 }
 

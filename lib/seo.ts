@@ -39,10 +39,12 @@ interface PageMetaInput {
   /** Whether the alternate in the other locale is a real translation (adds hreflang). */
   translated?: boolean;
   article?: { publishedTime: string; tags: string[] };
+  /** Path of the page's Markdown twin, advertised as `<link rel="alternate" type="text/markdown">`. */
+  markdown?: string;
 }
 
 export function pageMetadata(input: PageMetaInput): Metadata {
-  const { locale, title, description, path, alternates, image, translated = true, article } = input;
+  const { locale, title, description, path, alternates, image, translated = true, article, markdown } = input;
   const languages: Record<string, string> = {};
   if (translated) {
     for (const l of locales) languages[localeTags[l]] = alternates[l];
@@ -56,7 +58,10 @@ export function pageMetadata(input: PageMetaInput): Metadata {
     alternates: {
       canonical: path,
       languages,
-      types: { "application/rss+xml": [{ url: routes.rss(locale), title: getDictionary(locale).feed.title }] },
+      types: {
+        "application/rss+xml": [{ url: routes.rss(locale), title: getDictionary(locale).feed.title }],
+        ...(markdown ? { "text/markdown": markdown } : {}),
+      },
     },
     openGraph: {
       type: article ? "article" : "website",

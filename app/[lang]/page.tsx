@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
     path: routes.home(lang),
     alternates: localeAlternates(routes.home),
     image: routes.pageOgImage(lang, "home"),
+    markdown: routes.pageMarkdown(lang),
   });
 }
 

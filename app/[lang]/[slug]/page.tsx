@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
     translated: Boolean(translation),
     image: routes.ogImage(t),
     article: { publishedTime: t.date, tags: t.tags },
+    markdown: routes.markdown(t),
   });
 }
 

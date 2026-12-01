@@ -45,6 +45,14 @@ describe("pageMetadata", () => {
     });
   });
 
+  it("advertises the Markdown twin next to the RSS feed", () => {
+    expect(pageMetadata({ ...base, markdown: "/md/pt/notes" }).alternates?.types).toMatchObject({
+      "text/markdown": "/md/pt/notes",
+      "application/rss+xml": [{ url: "/pt/rss.xml" }],
+    });
+    expect(pageMetadata(base).alternates?.types).not.toHaveProperty("text/markdown");
+  });
+
   it("omits hreflang when the page is not translated", () => {
     expect(pageMetadata({ ...base, translated: false }).alternates?.languages).toEqual({});
   });

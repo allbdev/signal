@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/page/[page
     path: routes.homePage(parsed.locale, parsed.page),
     alternates: localeAlternates((l) => routes.homePage(l, parsed.page)),
     image: routes.pageOgImage(parsed.locale, "home"),
+    markdown: routes.pageMarkdown(parsed.locale),
   });
 }
 
