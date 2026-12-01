@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   // Signal is a fully static blog: every page is prerendered from Markdown at
@@ -8,6 +9,10 @@ const nextConfig: NextConfig = {
   experimental: {
     // Branded 404 for URLs that match no route (outside the [lang] layout).
     globalNotFound: true,
+  },
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   turbopack: {
     rules: {
