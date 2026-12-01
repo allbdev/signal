@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // build time, so we use the classic static model (generateStaticParams +
   // dynamicParams = false) instead of Cache Components.
   cacheComponents: false,
+  experimental: {
+    // Branded 404 for URLs that match no route (outside the [lang] layout).
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
