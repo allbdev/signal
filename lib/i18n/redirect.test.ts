@@ -23,4 +23,12 @@ describe("localeRedirect", () => {
       expect(localeRedirect(path, "pt"), path).toBeNull();
     }
   });
+
+  it("never produces a protocol-relative or off-site target", () => {
+    for (const path of ["//evil.com", "/\\evil.com", "///evil.com/x", "/%2F%2Fevil.com"]) {
+      const target = localeRedirect(path, "en");
+      expect(target, path).toMatch(/^\/(en|pt)(\/|$)/);
+      expect(target!.startsWith("//")).toBe(false);
+    }
+  });
 });
