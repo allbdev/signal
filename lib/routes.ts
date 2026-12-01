@@ -14,6 +14,8 @@ export const routes = {
   rss: (locale: Locale) => `/${locale}/rss.xml`,
   transmission: (t: Slugged) => `/${t.locale}/${t.slug}`,
   markdown: (t: Slugged) => `/md/${t.locale}/${t.slug}`,
+  /** Markdown twin of the home page (no page) or of a listing page like `posts`. */
+  pageMarkdown: (locale: Locale, page?: string) => (page ? `/md/${locale}/${page}` : `/md/${locale}`),
   ogImage: (t: Slugged) => `/${t.locale}/${t.slug}/og.png`,
   noteCard: (t: Slugged) => `/${t.locale}/${t.slug}/card.png`,
   quoteCard: (t: Slugged, index: number) => `/${t.locale}/${t.slug}/quote/${index}/card.png`,
