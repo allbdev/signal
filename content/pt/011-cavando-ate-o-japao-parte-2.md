@@ -1,9 +1,9 @@
 ---
 number: 11
 type: devlog
-title: Fósseis, hashis e o núcleo externo
+title: O caminho é o jogo
 date: 2026-10-14
-excerpt: Parte 2 de cavar uma Terra em escala real com uma colher. As camadas ficam estranhas no caminho.
+excerpt: Parte 2 de Dig to Japan. Uma piada brasileira, camadas como dados e por que você volta de hashi.
 cover: /images/dig-title.webp
 coverAlt: Tela de título de Dig to Japan with a Spoon
 tags: [game dev]
@@ -11,7 +11,13 @@ series: dig-to-japan
 part: 2
 ---
 
-A parte 1 colocou a colher para funcionar. A parte 2 é sobre o que você encontra no caminho, e por que as camadas da Terra viraram um problema de conteúdo, não de renderização.
+A parte 1 colocou a colher para funcionar. A parte 2 é sobre o caminho, que é o jogo de verdade. Cavar é só o jeito de chegar lá.
+
+## Uma piada para brasileiros
+
+Todo brasileiro já ouviu quando criança: se cavar um buraco bem fundo, você sai no Japão. O jogo leva isso a sério e enche o caminho de referências brasileiras, porque a piada funciona melhor para quem cresceu com ela.
+
+Isso transformou as camadas da Terra num problema de conteúdo, não de renderização.
 
 ## Camadas como dados
 
@@ -28,7 +34,7 @@ export const layers = [
 
 ## Upgrades
 
-A colher vira hashi, depois concha. Todo upgrade é uma piada primeiro e uma mecânica depois, o que mantém o escopo honesto.
+A colher vira concha no caminho: mais colher, a mesma má ideia. O hashi vem no final, porque você vai ao Japão de colher e volta de hashi. Todo upgrade é uma piada primeiro e uma mecânica depois, o que mantém o escopo honesto.
 
 > Se uma funcionalidade não tem graça, ela precisa ser muito útil para ficar num jogo de cavar com colher.
 
