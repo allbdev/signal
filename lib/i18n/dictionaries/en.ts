@@ -121,7 +121,7 @@ const en = {
     title: "About",
     headlineStart: "I'm Vinícius. I build products solo and write down",
     headlineAccent: "what works.",
-    role: "Senior full-stack engineer",
+    role: "Senior software engineer",
     location: "Vila Velha, Brazil (UTC-3)",
     available: "Available for remote roles",
     whyTitle: "Why Signal exists",

@@ -123,7 +123,7 @@ const pt: Dictionary = {
     title: "Sobre",
     headlineStart: "Sou o Vinícius. Construo produtos sozinho e escrevo",
     headlineAccent: "o que funciona.",
-    role: "Engenheiro full-stack sênior",
+    role: "Engenheiro de software sênior",
     location: "Vila Velha, Brasil (UTC-3)",
     available: "Disponível para vagas remotas",
     whyTitle: "Por que o Signal existe",

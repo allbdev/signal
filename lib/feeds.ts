@@ -97,7 +97,7 @@ export function buildLlmsTxt(byLocale: { locale: Locale; dict: Dictionary; items
     "",
     `> ${en.meta.siteDescription}`,
     "",
-    `Signal is written by ${site.author}, a senior full-stack engineer, in English and Brazilian Portuguese. Every page has a plain Markdown twin: add \`.md\` to any page URL, send \`Accept: text/markdown\`, or use the links below. The full text of everything is at ${absoluteUrl("/llms-full.txt")}. Portfolio: ${site.links.portfolio}`,
+    `Signal is written by ${site.author}, a senior software engineer, in English and Brazilian Portuguese. Every page has a plain Markdown twin: add \`.md\` to any page URL, send \`Accept: text/markdown\`, or use the links below. The full text of everything is at ${absoluteUrl("/llms-full.txt")}. Portfolio: ${site.links.portfolio}`,
     "",
   ];
   for (const { locale, dict, items } of byLocale) {
