@@ -141,7 +141,8 @@ function ArticleHeader({ t, dict }: { t: Transmission; dict: Dictionary }) {
             src={t.cover}
             alt={t.coverAlt ?? ""}
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="(max-width: 1328px) 100vw, 1216px"
             className="object-cover object-top"
           />

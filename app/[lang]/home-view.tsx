@@ -59,7 +59,8 @@ export function HomeView({ locale, page }: { locale: Locale; page: number }) {
                     src={latest.cover}
                     alt={latest.coverAlt ?? ""}
                     fill
-                    priority
+                    fetchPriority="high"
+                    loading="eager"
                     sizes="(max-width: 1328px) 100vw, 1216px"
                     className="object-cover object-top"
                   />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Transmission } from "@/lib/content/types";
 import { formatDate, formatNumber, interpolate, type Dictionary } from "@/lib/i18n";
@@ -47,8 +48,13 @@ function DevlogCard({ t, dict, headingLevel = 3, cover }: Props & { cover: strin
   return (
     <Link href={routes.transmission(t)} className="card flex flex-col overflow-hidden">
       <div className="shot relative h-[150px] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cover} alt={t.coverAlt ?? ""} loading="lazy" className="block size-full object-cover" />
+        <Image
+          src={cover}
+          alt={t.coverAlt ?? ""}
+          fill
+          sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+          className="object-cover"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-3 px-7 pb-7 pt-6">
         <div className="flex items-center justify-between gap-3">
