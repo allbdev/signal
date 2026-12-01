@@ -35,6 +35,9 @@ describe("pageMetadata", () => {
     const meta = pageMetadata(base);
     expect(meta.alternates?.canonical).toBe("/pt/notes");
     expect(meta.alternates?.languages).toEqual({ en: "/en/notes", "pt-BR": "/pt/notes", "x-default": "/en/notes" });
+    expect(meta.alternates?.types).toEqual({
+      "application/rss+xml": [{ url: "/pt/rss.xml", title: "Signal (Português)" }],
+    });
     expect(meta.openGraph).toMatchObject({
       type: "website",
       locale: "pt_BR",

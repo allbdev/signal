@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Transmission } from "@/lib/content/types";
 import { localeTags, locales, ogLocales, otherLocale, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n";
 import { absoluteUrl, routes } from "./routes";
 import { site } from "./site";
 
@@ -51,7 +52,12 @@ export function pageMetadata(input: PageMetaInput): Metadata {
   return {
     ...(title ? { title } : {}),
     description,
-    alternates: { canonical: path, languages },
+    // Page-level `alternates` replaces the layout's, so the RSS link is repeated here.
+    alternates: {
+      canonical: path,
+      languages,
+      types: { "application/rss+xml": [{ url: routes.rss(locale), title: getDictionary(locale).feed.title }] },
+    },
     openGraph: {
       type: article ? "article" : "website",
       siteName: site.name,
