@@ -7,4 +7,4 @@ nextPart: Chega quando a colher alcançar o Japão
 order: 1
 ---
 
-Um jogo 3D de navegador sobre cavar direto através de uma Terra em escala real com a pior ferramenta possível.
+Um jogo 3D para Steam sobre cavar direto através de uma Terra em escala real com a pior ferramenta possível.

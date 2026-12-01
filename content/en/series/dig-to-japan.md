@@ -7,4 +7,4 @@ nextPart: Coming when the spoon reaches Japan
 order: 1
 ---
 
-A 3D browser game about digging straight through a real-scale Earth with the worst possible tool.
+A 3D Steam game about digging straight through a real-scale Earth with the worst possible tool.

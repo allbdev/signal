@@ -3,7 +3,7 @@ number: 6
 type: devlog
 title: Digging through a real-scale Earth
 date: 2026-09-22
-excerpt: Part 1 of a 3D browser game about digging to Japan with the worst possible tool.
+excerpt: Part 1 of a 3D Steam game about digging to Japan with the worst possible tool.
 cover: /images/dig-fossils.webp
 coverAlt: Fossil layer in Dig to Japan
 tags: [game dev]
@@ -11,16 +11,16 @@ series: dig-to-japan
 part: 1
 ---
 
-The idea is simple and slightly stupid: dig from Brazil to Japan, straight through the planet, with a spoon.
+The promise is simple: dig from Brazil to Japan, straight through the planet, with a spoon. It's too dumb for anyone to spend time on. I did.
 
 ## Real scale, fake physics
 
 The Earth is about 12,700 km across. The game keeps that number honest and cheats everywhere else: each click removes a chunk, and the camera follows you down a tunnel that only exists near the player.
 
-## Why the browser
+## Why Steam
 
-It's a three-minute joke. Nobody installs a three-minute joke, so it runs on the web with no download.
+It's a desktop game, built for Steam. It isn't out yet: Steam's paperwork is turning out slower than digging through the mantle with a spoon.
 
-> The best scope cut is the one that makes the joke land faster.
+> Some ideas are too dumb for anyone to build. Someone has to.
 
 Next part: what you find on the way down.
