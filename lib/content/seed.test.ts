@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "@/lib/i18n/config";
-import { loadLocale } from "./index";
+import { getAdjacent, getTransmissions, latestNumber, loadLocale } from "./index";
 
 // Guards the real content folder: every file must parse, and every transmission
 // must exist in both languages so the language switch never dead-ends.
@@ -15,5 +15,15 @@ describe("content/", () => {
       expect(other.transmissions.map((t) => [t.number, t.type])).toEqual(first.transmissions.map((t) => [t.number, t.type]));
       expect(other.series.map((s) => s.id).sort()).toEqual(first.series.map((s) => s.id).sort());
     }
+  });
+
+  it("knows the newest number across languages, for the next-up card", () => {
+    const numbers = locales.flatMap((l) => getTransmissions(l).map((t) => t.number));
+    expect(latestNumber()).toBe(Math.max(...numbers));
+  });
+
+  it("links the newest transmission back to the previous one and has no next", () => {
+    const [newest, second] = getTransmissions("en");
+    expect(getAdjacent(newest)).toEqual({ previous: second, next: undefined });
   });
 });
