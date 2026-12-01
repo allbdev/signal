@@ -10,17 +10,20 @@ import { Markdown } from "./Markdown";
 interface Props {
   t: Transmission;
   dict: Dictionary;
+  /** h2 on listing pages where cards sit right under the h1; h3 under a section title. */
+  headingLevel?: 2 | 3;
 }
 
-function Meta({ t, dict }: Props) {
+function Meta({ t, dict }: Pick<Props, "t" | "dict">) {
   const parts = [formatDate(t.date, t.locale, "short"), interpolate(dict.common.min, { count: t.readingMinutes })];
   if (t.tags.length) parts.push(t.tags.join(", "));
   return <div className="meta mt-auto">{parts.join(" · ")}</div>;
 }
 
-export function TransmissionCard({ t, dict }: Props) {
+export function TransmissionCard({ t, dict, headingLevel = 3 }: Props) {
   if (t.type === "note") return <NoteCard t={t} dict={dict} />;
-  if (t.type === "devlog" && t.cover) return <DevlogCard t={t} dict={dict} />;
+  if (t.type === "devlog" && t.cover) return <DevlogCard t={t} dict={dict} headingLevel={headingLevel} cover={t.cover} />;
+  const Heading = `h${headingLevel}` as const;
   return (
     <Link href={routes.transmission(t)} className="card flex flex-col gap-4 p-7">
       <div className="flex items-start justify-between gap-3">
@@ -29,22 +32,23 @@ export function TransmissionCard({ t, dict }: Props) {
         </span>
         <TypeChip type={t.type} dict={dict} />
       </div>
-      <h3 className="m-0 font-display text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.015em]">
+      <Heading className="m-0 font-display text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.015em]">
         <span className="sr-only">{interpolate(dict.common.transmission, { number: formatNumber(t.number) })}: </span>
         {t.title}
-      </h3>
+      </Heading>
       {t.excerpt && <p className="m-0 leading-[1.6] text-muted">{t.excerpt}</p>}
       <Meta t={t} dict={dict} />
     </Link>
   );
 }
 
-function DevlogCard({ t, dict }: Props) {
+function DevlogCard({ t, dict, headingLevel = 3, cover }: Props & { cover: string }) {
+  const Heading = `h${headingLevel}` as const;
   return (
     <Link href={routes.transmission(t)} className="card flex flex-col overflow-hidden">
       <div className="shot relative h-[150px] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={t.cover} alt={t.coverAlt ?? ""} loading="lazy" className="block size-full object-cover" />
+        <img src={cover} alt={t.coverAlt ?? ""} loading="lazy" className="block size-full object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-3 px-7 pb-7 pt-6">
         <div className="flex items-center justify-between gap-3">
@@ -53,17 +57,17 @@ function DevlogCard({ t, dict }: Props) {
           </span>
           <TypeChip type={t.type} dict={dict} />
         </div>
-        <h3 className="m-0 font-display text-[1.3rem] font-semibold leading-[1.25] tracking-[-0.015em]">
+        <Heading className="m-0 font-display text-[1.3rem] font-semibold leading-[1.25] tracking-[-0.015em]">
           <span className="sr-only">{interpolate(dict.common.transmission, { number: formatNumber(t.number) })}: </span>
           {t.title}
-        </h3>
+        </Heading>
         <Meta t={t} dict={dict} />
       </div>
     </Link>
   );
 }
 
-function NoteCard({ t, dict }: Props) {
+function NoteCard({ t, dict }: Pick<Props, "t" | "dict">) {
   const url = absoluteUrl(routes.transmission(t));
   return (
     <article className="card card-note flex flex-col gap-4 p-7">

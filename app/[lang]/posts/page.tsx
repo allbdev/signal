@@ -34,7 +34,7 @@ export default async function PostsPage({ params }: PageProps<"/[lang]/posts">) 
       <main>
         <PageHero title={dict.posts.title} intro={dict.posts.intro} count={plural(posts.length, dict.posts.count)} />
         <section aria-label={dict.posts.title} className="wrap pb-24">
-          {posts.length ? <TransmissionGrid items={posts} dict={dict} /> : <p className="text-muted">{dict.posts.empty}</p>}
+          {posts.length ? <TransmissionGrid items={posts} dict={dict} headingLevel={2} /> : <p className="text-muted">{dict.posts.empty}</p>}
         </section>
       </main>
       <Footer dict={dict} />
