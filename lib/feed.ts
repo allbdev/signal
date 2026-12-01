@@ -11,3 +11,7 @@ export function homeFeed(locale: Locale, page: number) {
 export function homePageCount(locale: Locale): number {
   return homeFeed(locale, 1).grid.totalPages;
 }
+
+export function notesFeed(locale: Locale, page: number) {
+  return paginate(getTransmissions(locale, "note"), page, site.notesPerPage);
+}

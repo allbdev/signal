@@ -19,3 +19,15 @@ describe("homeFeed", () => {
     expect(seen.map((t) => t.number)).toEqual(all.slice(1).map((t) => t.number));
   });
 });
+
+describe("notesFeed", () => {
+  it("contains only notes, newest first, paged by notesPerPage", async () => {
+    const { notesFeed } = await import("./feed");
+    const notes = getTransmissions("pt", "note");
+    const first = notesFeed("pt", 1);
+    expect(first.items.every((t) => t.type === "note")).toBe(true);
+    expect(first.items.length).toBe(Math.min(site.notesPerPage, notes.length));
+    expect(first.totalItems).toBe(notes.length);
+    expect(first.items.map((t) => t.number)).toEqual([...first.items.map((t) => t.number)].sort((a, b) => b - a));
+  });
+});
