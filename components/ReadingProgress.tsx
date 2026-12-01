@@ -32,7 +32,7 @@ export function ReadingProgress({ label }: { label: string }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(progress)}
-      className="h-0.5 max-w-[520px] flex-[1_1_200px] overflow-hidden rounded-sm bg-hairline"
+      className="h-0.5 w-full max-w-[520px] overflow-hidden rounded-sm bg-hairline"
     >
       <div className="h-full bg-mint" style={{ width: `${progress}%` }} />
     </div>

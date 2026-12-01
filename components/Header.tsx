@@ -35,9 +35,14 @@ export function Header({ locale, dict, alternates, active, reading = false }: Pr
       </Link>
 
       {reading ? (
-        <ReadingProgress label={dict.nav.readingProgress} />
+        <div className="order-last flex w-full sm:order-none sm:w-auto sm:flex-[1_1_200px] sm:justify-center">
+          <ReadingProgress label={dict.nav.readingProgress} />
+        </div>
       ) : (
-        <nav aria-label={dict.nav.label} className="flex flex-wrap gap-x-7 gap-y-1 text-[0.92rem] font-medium">
+        <nav
+          aria-label={dict.nav.label}
+          className="order-last -mb-5 flex w-full gap-x-7 overflow-x-auto text-[0.92rem] font-medium whitespace-nowrap md:order-none md:mb-0 md:w-auto"
+        >
           {nav.map((item) => (
             <Link
               key={item.key}
