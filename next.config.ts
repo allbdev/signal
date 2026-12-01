@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { markdownRewrites } from "./lib/markdown-rewrites";
 import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
@@ -12,7 +13,16 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // HTML and Markdown share URLs through content negotiation (see markdownRewrites).
+      { source: "/:lang(en|pt)", headers: [{ key: "Vary", value: "Accept" }] },
+      { source: "/:lang(en|pt)/:path*", headers: [{ key: "Vary", value: "Accept" }] },
+    ];
+  },
+  async rewrites() {
+    // beforeFiles so `Accept: text/markdown` wins over the prerendered HTML page.
+    return { beforeFiles: markdownRewrites(), afterFiles: [], fallback: [] };
   },
   turbopack: {
     rules: {

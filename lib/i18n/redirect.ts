@@ -1,7 +1,7 @@
 import { localeFromPathname, negotiateLocale } from "./negotiate";
 
 /** Paths served without a locale prefix (feeds for machines, metadata files, assets). */
-const UNPREFIXED = /^\/(md\/|llms\.txt$|sitemap\.xml$|robots\.txt$|icon\.svg$|images\/|_next\/|favicon\.ico$)/;
+const UNPREFIXED = /^\/(md\/|llms\.txt$|llms-full\.txt$|sitemap\.xml$|robots\.txt$|icon\.svg$|images\/|_next\/|favicon\.ico$)/;
 
 /**
  * Where a request without a locale should go, e.g. `/notes` → `/pt/notes` for a

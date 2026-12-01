@@ -19,7 +19,7 @@ describe("localeRedirect", () => {
   });
 
   it("leaves machine-readable and static paths alone", () => {
-    for (const path of ["/md/en/014-x", "/llms.txt", "/sitemap.xml", "/robots.txt", "/icon.svg", "/images/a.webp", "/_next/static/x.js", "/favicon.ico", "/apple-touch-icon.png"]) {
+    for (const path of ["/md/en/014-x", "/md/pt", "/llms.txt", "/llms-full.txt", "/en.md", "/sitemap.xml", "/robots.txt", "/icon.svg", "/images/a.webp", "/_next/static/x.js", "/favicon.ico", "/apple-touch-icon.png"]) {
       expect(localeRedirect(path, "pt"), path).toBeNull();
     }
   });

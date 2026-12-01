@@ -13,5 +13,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|images/|md/|llms\\.txt|sitemap\\.xml|robots\\.txt|icon\\.svg|en(?:/|$)|pt(?:/|$)).*)"],
+  matcher: ["/((?!_next/|images/|md/|llms\\.txt|llms-full\\.txt|(?:en|pt)\\.md$|sitemap\\.xml|robots\\.txt|icon\\.svg|en(?:/|$)|pt(?:/|$)).*)"],
 };
