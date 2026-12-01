@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { Pager } from "@/components/Pager";
 import { SectionTitle } from "@/components/SectionTitle";
 import { TopicBand } from "@/components/TopicBand";
@@ -12,6 +13,7 @@ import { formatDate, formatNumber, getDictionary, interpolate, plural, type Loca
 import { homeFeed } from "@/lib/feed";
 import { routes } from "@/lib/routes";
 import { localeAlternates } from "@/lib/seo";
+import { websiteJsonLd } from "@/lib/structured-data";
 
 export function HomeView({ locale, page }: { locale: Locale; page: number }) {
   const dict = getDictionary(locale);
@@ -23,6 +25,7 @@ export function HomeView({ locale, page }: { locale: Locale; page: number }) {
     <>
       <Header locale={locale} dict={dict} alternates={localeAlternates((l) => routes.homePage(l, page))} active="all" />
       <main>
+        {page === 1 && <JsonLd data={websiteJsonLd(locale, dict)} />}
         {page === 1 && latest && (
           <>
             <section className="wrap pb-14 pt-[clamp(48px,7vw,96px)]">
@@ -60,7 +63,7 @@ export function HomeView({ locale, page }: { locale: Locale; page: number }) {
                     alt={latest.coverAlt ?? ""}
                     fill
                     fetchPriority="high"
-                    loading="eager"
+            loading="eager"
                     sizes="(max-width: 1328px) 100vw, 1216px"
                     className="object-cover object-top"
                   />

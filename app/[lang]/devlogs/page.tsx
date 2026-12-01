@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { SignalIcon } from "@/components/icons";
 import { PageHero } from "@/components/SectionTitle";
 import { getSeries, type SeriesWithParts } from "@/lib/content";
@@ -11,6 +12,7 @@ import { seriesLayout, showsNextPart, totalParts } from "@/lib/devlogs";
 import { formatDate, formatNumber, getDictionary, interpolate, isLocale, plural, type Dictionary } from "@/lib/i18n";
 import { routes } from "@/lib/routes";
 import { localeAlternates, pageMetadata } from "@/lib/seo";
+import { collectionJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/devlogs">): Promise<Metadata> {
   const { lang } = await params;
@@ -41,6 +43,15 @@ export default async function DevlogsPage({ params }: PageProps<"/[lang]/devlogs
     <>
       <Header locale={lang} dict={dict} alternates={localeAlternates(routes.devlogs)} active="devlogs" />
       <main>
+        <JsonLd
+          data={collectionJsonLd(lang, {
+            name: dict.devlogs.title,
+            description: dict.devlogs.intro,
+            path: routes.devlogs(lang),
+            items: series.flatMap((s) => s.parts),
+            dict,
+          })}
+        />
         <PageHero title={dict.devlogs.title} intro={dict.devlogs.intro} count={count} />
         <div className="wrap flex flex-col gap-[72px] pb-24">
           {series.length === 0 && <p className="text-muted">{dict.devlogs.empty}</p>}

@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { SectionTitle } from "@/components/SectionTitle";
 import { getTransmissions } from "@/lib/content";
 import { getDictionary, isLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { routes } from "@/lib/routes";
 import { localeAlternates, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { profileJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
@@ -35,6 +37,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <>
       <Header locale={lang} dict={dict} alternates={localeAlternates(routes.about)} active="about" />
       <main>
+        <JsonLd data={profileJsonLd(lang, dict)} />
         <section className="wrap flex flex-col gap-8 pb-16 pt-[clamp(56px,7vw,104px)]">
           <h1 className="m-0 max-w-[1100px] font-display text-[clamp(2.6rem,5.8vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             {dict.about.headlineStart} <span className="text-mint">{dict.about.headlineAccent}</span>

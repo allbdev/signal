@@ -7,6 +7,7 @@ import { TypeChip } from "@/components/Chip";
 import { CopyButton } from "@/components/CopyButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { ImageIcon } from "@/components/icons";
 import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Markdown } from "@/components/Markdown";
@@ -28,6 +29,7 @@ import { absoluteUrl, routes } from "@/lib/routes";
 import { pageMetadata, transmissionAlternates } from "@/lib/seo";
 import { describe, noteLinkedInText, postLinkedInText, truncate } from "@/lib/social";
 import { markdownToPlainText } from "@/lib/markdown";
+import { transmissionJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -76,6 +78,7 @@ export default async function TransmissionPage({ params }: PageProps<"/[lang]/[s
       <>
         <Header locale={t.locale} dict={dict} alternates={alternates} active="notes" />
         <main className="wrap flex flex-col items-center pb-24 pt-[clamp(48px,6vw,88px)]">
+          <JsonLd data={transmissionJsonLd(t, dict)} />
           <NoteView t={t} dict={dict} related={related} />
           {nav}
         </main>
@@ -88,6 +91,7 @@ export default async function TransmissionPage({ params }: PageProps<"/[lang]/[s
     <>
       <Header locale={t.locale} dict={dict} alternates={alternates} reading />
       <main>
+        <JsonLd data={transmissionJsonLd(t, dict)} />
         <ArticleHeader t={t} dict={dict} />
         <article className="flex flex-col items-center px-[clamp(20px,4vw,56px)] pb-24 pt-16">
           <div className="flex w-full flex-col gap-10">

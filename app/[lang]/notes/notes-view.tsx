@@ -2,18 +2,20 @@ import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { ImageIcon } from "@/components/icons";
 import { Markdown } from "@/components/Markdown";
 import { Pager } from "@/components/Pager";
 import { RelatedCard } from "@/components/RelatedCard";
 import { PageHero } from "@/components/SectionTitle";
 import { ShareImageButton } from "@/components/ShareImageButton";
-import { getTransmissionByNumber, type Transmission } from "@/lib/content";
+import { getTransmissionByNumber, getTransmissions, type Transmission } from "@/lib/content";
 import { notesFeed } from "@/lib/feed";
 import { formatDate, formatNumber, getDictionary, interpolate, plural, type Dictionary, type Locale } from "@/lib/i18n";
 import { absoluteUrl, routes } from "@/lib/routes";
 import { localeAlternates } from "@/lib/seo";
 import { noteLinkedInText } from "@/lib/social";
+import { collectionJsonLd } from "@/lib/structured-data";
 
 export function NotesView({ locale, page }: { locale: Locale; page: number }) {
   const dict = getDictionary(locale);
@@ -23,6 +25,17 @@ export function NotesView({ locale, page }: { locale: Locale; page: number }) {
     <>
       <Header locale={locale} dict={dict} alternates={localeAlternates((l) => routes.notesPage(l, page))} active="notes" />
       <main>
+        {page === 1 && (
+          <JsonLd
+            data={collectionJsonLd(locale, {
+              name: dict.notes.title,
+              description: dict.notes.intro,
+              path: routes.notes(locale),
+              items: getTransmissions(locale, "note"),
+              dict,
+            })}
+          />
+        )}
         <PageHero title={dict.notes.title} intro={dict.notes.intro} count={plural(feed.totalItems, dict.notes.count)} />
         <section aria-label={dict.notes.title} className="wrap flex flex-col items-center pb-24 pt-6">
           <div className="flex w-full max-w-[840px] flex-col">
