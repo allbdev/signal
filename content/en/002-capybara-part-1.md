@@ -19,4 +19,6 @@ One mechanic, one screen, done by Sunday night. Drag to shave, and the fur falls
 
 ## What surprised me
 
-People played it for much longer than the joke deserved. That was the signal to keep going.
+My daughter almost died of happiness when she found out I was making a capybara game. That was the first review, and still the best one.
+
+Then people played it for much longer than the joke deserved. That was the signal to keep going.

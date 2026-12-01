@@ -19,4 +19,6 @@ Uma mecânica, uma tela, pronto até domingo à noite. Arraste para tosar, e o p
 
 ## O que me surpreendeu
 
-As pessoas jogaram muito mais tempo do que a piada merecia. Esse foi o sinal para continuar.
+Minha filha quase morreu de felicidade quando descobriu que eu estava fazendo um jogo de capivara. Foi a primeira avaliação, e continua sendo a melhor.
+
+Depois, as pessoas jogaram muito mais tempo do que a piada merecia. Esse foi o sinal para continuar.
