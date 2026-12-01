@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0e13}
+a{color:#e9eef3;text-decoration:none}a:hover{color:#34d399}
+a:focus-visible,button:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 80px rgba(52,211,153,.10);border-color:rgba(52,211,153,.4)!important}
+.shot img{transition:transform 1s cubic-bezier(.22,1,.36,1)}.card:hover .shot img{transform:scale(1.04)}
+.btn1:hover{box-shadow:0 8px 40px rgba(52,211,153,.45)}
+.btn2:hover{border-color:#34d399!important;color:#34d399!important}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#0a0e13;color:#e9eef3;font-family:'Instrument Sans',system-ui,sans-serif">
+
+<header style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,4vw,56px);border-bottom:1px solid rgba(151,166,180,0.14)">
+<a href="home.html" aria-label="Signal home" style="display:flex;align-items:center;gap:12px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-0.03em">signal</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">by Vinícius Albuquerque</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 28px;font-size:0.92rem;font-weight:500">
+<a href="#" aria-current="page" style="color:#e9eef3;padding:10px 0;box-shadow:inset 0 -1px 0 #34d399">All</a>
+<a href="#" style="color:#8fa0ae;padding:10px 0">Posts</a>
+<a href="notes.html" style="color:#8fa0ae;padding:10px 0">Notes</a>
+<a href="devlogs.html" style="color:#8fa0ae;padding:10px 0">Devlogs</a>
+<a href="about.html" style="color:#8fa0ae;padding:10px 0">About</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="display:flex;border:1px solid rgba(151,166,180,0.14);border-radius:8px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:0.72rem"><span style="padding:6px 9px;background:#131a22">EN</span><span style="padding:6px 9px;color:#8fa0ae">PT</span></div>
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;gap:8px;background:#34d399;color:#071a10;border-radius:12px;padding:10px 18px;font-weight:600;font-size:0.9rem;transition:box-shadow .4s">Follow</a>
+</div>
+</header>
+
+<section style="padding:clamp(48px,7vw,96px) clamp(20px,4vw,56px) 56px;max-width:1328px;margin:0 auto;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end">
+<div aria-hidden="true" style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(120px,17vw,260px);line-height:0.8;letter-spacing:-0.06em;color:#34d399">#014</div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px;padding-bottom:8px">
+<div style="display:flex;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae"><span style="color:#34d399;border:1px solid rgba(52,211,153,0.5);border-radius:999px;padding:4px 10px">POST</span><span>Latest transmission · Nov 24, 2026 · 9 min</span></div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-0.03em;line-height:1.02"><a href="post.html">Shipping a SaaS solo: what 540 merged PRs taught me</a></h1>
+<p style="margin:0;max-width:560px;font-size:1.1rem;line-height:1.7;color:#8fa0ae">No reviewer, no QA, ~70 customers. The CI gates and deploy ritual that let me merge daily without breaking anyone's morning.</p>
+</div>
+</div>
+<a href="post.html" class="card shot" style="display:block;margin-top:48px;border-radius:20px;overflow:hidden;border:1px solid rgba(151,166,180,0.14);height:clamp(220px,32vw,440px);background:#10151c"><img src="../assets/path-trader-dashboard.webp" alt="Path Trader dashboard" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></a>
+</section>
+
+<div aria-hidden="true" style="overflow:hidden;border-top:1px solid rgba(151,166,180,0.14);border-bottom:1px solid rgba(151,166,180,0.14);padding:16px 0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:0.8rem;letter-spacing:0.08em;color:#8fa0ae">
+<div style="display:inline-block;animation:mq 40s linear infinite">ENGINEERING <span style="color:#34d399">/</span> FRONTEND <span style="color:#34d399">/</span> AI-ASSISTED DEV <span style="color:#34d399">/</span> GAME DEV <span style="color:#34d399">/</span> SAAS <span style="color:#34d399">/</span> 3D ON THE WEB <span style="color:#34d399">/</span> SHIPPING SOLO <span style="color:#34d399">/</span> ENGINEERING <span style="color:#34d399">/</span> FRONTEND <span style="color:#34d399">/</span> AI-ASSISTED DEV <span style="color:#34d399">/</span> GAME DEV <span style="color:#34d399">/</span> SAAS <span style="color:#34d399">/</span> 3D ON THE WEB <span style="color:#34d399">/</span> SHIPPING SOLO <span style="color:#34d399">/</span>&#160;</div>
+</div>
+
+<section aria-label="Transmissions" style="padding:72px clamp(20px,4vw,56px);max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:center;gap:18px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2rem;letter-spacing:-0.02em">Transmissions</h2>
+<span style="flex:1;height:1px;background:rgba(151,166,180,0.14)"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#8fa0ae">14 total</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+
+<a href="post.html" class="card" style="display:flex;flex-direction:column;gap:16px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:28px;color:#e9eef3">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.5rem;line-height:0.85;letter-spacing:-0.05em;color:#34d399">#013</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px">POST</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-0.015em;line-height:1.2">Building a 3D skyline from my real git history</h3>
+<p style="margin:0;color:#8fa0ae;line-height:1.6">commits.json in, instanced towers out, 60fps on a phone.</p>
+<div style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Nov 12 · 7 min · frontend, 3d</div>
+</a>
+
+<article class="card" style="display:flex;flex-direction:column;gap:16px;border:1px solid rgba(52,211,153,0.28);border-radius:20px;background:#0d1a15;padding:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.5rem;line-height:0.85;letter-spacing:-0.05em;color:#34d399">#012</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#34d399;border:1px solid rgba(52,211,153,0.4);border-radius:999px;padding:4px 10px">NOTE</span></div>
+<p style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:1.3rem;line-height:1.4;letter-spacing:-0.01em;color:#e9eef3">Hot take: the best code review for a solo dev is a CI pipeline that says no more often than you'd like.</p>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Nov 3</span>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:8px;padding:6px 10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy for LinkedIn</button>
+</div>
+</article>
+
+<a href="post.html" class="card" style="display:flex;flex-direction:column;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;overflow:hidden;color:#e9eef3">
+<div class="shot" style="height:150px;overflow:hidden;position:relative"><img src="../assets/dig-title.webp" alt="Dig to Japan title screen" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:2.4rem;line-height:0.9;letter-spacing:-0.05em;color:#34d399">#011</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px">DEVLOG</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.3rem;letter-spacing:-0.015em;line-height:1.25">Dig to Japan with a Spoon, part 1</h3>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Oct 14 · 5 min · game dev</div>
+</div>
+</a>
+
+<a href="post.html" class="card" style="display:flex;flex-direction:column;gap:16px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:28px;color:#e9eef3">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.5rem;line-height:0.85;letter-spacing:-0.05em;color:#34d399">#010</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px">POST</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-0.015em;line-height:1.2">Markdown twins: making a site readable by AI assistants</h3>
+<p style="margin:0;color:#8fa0ae;line-height:1.6">llms.txt, a Markdown copy of every page, and why it matters when recruiters use AI.</p>
+<div style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Oct 30 · 6 min · ai</div>
+</a>
+
+<article class="card" style="display:flex;flex-direction:column;gap:16px;border:1px solid rgba(52,211,153,0.28);border-radius:20px;background:#0d1a15;padding:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.5rem;line-height:0.85;letter-spacing:-0.05em;color:#34d399">#009</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#34d399;border:1px solid rgba(52,211,153,0.4);border-radius:999px;padding:4px 10px">NOTE</span></div>
+<p style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:1.3rem;line-height:1.4;letter-spacing:-0.01em;color:#e9eef3">Feature flags from day one. I added them in year two and regretted every nervous merge before that.</p>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Oct 21</span>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:8px;padding:6px 10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy for LinkedIn</button>
+</div>
+</article>
+
+<a href="post.html" class="card" style="display:flex;flex-direction:column;gap:16px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:28px;color:#e9eef3">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.5rem;line-height:0.85;letter-spacing:-0.05em;color:#34d399">#008</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px">POST</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-0.015em;line-height:1.2">On-device chat with Gemini Nano, and a graceful fallback</h3>
+<p style="margin:0;color:#8fa0ae;line-height:1.6">Feature-detect the browser model, ground it, fall back to an API route.</p>
+<div style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Sep 28 · 8 min · ai, frontend</div>
+</a>
+
+</div>
+<a href="#" class="btn2" style="align-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 26px;font-weight:600;font-size:0.95rem;transition:border-color .25s,color .25s">Load older transmissions</a>
+</section>
+
+<section style="border-top:1px solid rgba(151,166,180,0.14);padding:clamp(64px,8vw,112px) clamp(20px,4vw,56px);max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-end;justify-content:space-between">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-0.045em;line-height:0.92">Tune in<span style="color:#34d399">.</span></h2>
+<div style="flex:0 1 440px;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-size:1.1rem;line-height:1.7;color:#8fa0ae">New transmissions go out here first, then on LinkedIn. Notes are short, posts go deep, devlogs show the messy middle.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;gap:10px;background:#34d399;color:#071a10;border-radius:12px;padding:14px 26px;font-weight:600;font-size:0.95rem;transition:box-shadow .4s">Follow on LinkedIn</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 24px;font-weight:600;font-size:0.95rem;transition:border-color .25s,color .25s">RSS</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 24px;font-weight:600;font-size:0.95rem;transition:border-color .25s,color .25s">GitHub</a>
+</div>
+</div>
+</section>
+
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px clamp(20px,4vw,56px);border-top:1px solid rgba(151,166,180,0.14);font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">
+<span>signal — a publication by Vinícius Albuquerque · written in Markdown</span>
+<a href="#" style="color:#8fa0ae">Portfolio → vinicius-albuquerque.com.br</a>
+</footer>
+</div>
+</body>
+</html>

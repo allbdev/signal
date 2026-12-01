@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0e13}
+a{color:#e9eef3;text-decoration:none}a:hover{color:#34d399}
+a:focus-visible,button:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 80px rgba(52,211,153,.10);border-color:rgba(52,211,153,.4)!important}
+.shot img{transition:transform 1s cubic-bezier(.22,1,.36,1)}.card:hover .shot img{transform:scale(1.04)}
+.btn1:hover{box-shadow:0 8px 40px rgba(52,211,153,.45)}
+.btn2:hover{border-color:#34d399!important;color:#34d399!important}
+.live{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399}
+.live::after{content:'';position:absolute;inset:0;border-radius:50%;background:#34d399;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#0a0e13;color:#e9eef3;font-family:'Instrument Sans',system-ui,sans-serif">
+<header style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,4vw,56px);border-bottom:1px solid rgba(151,166,180,0.14)">
+<a href="home.html" aria-label="Signal home" style="display:flex;align-items:center;gap:12px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-0.03em">signal</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">by Vinícius Albuquerque</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 28px;font-size:0.92rem;font-weight:500">
+<a href="home.html" style="color:#8fa0ae;padding:10px 0">All</a>
+<a href="home.html" style="color:#8fa0ae;padding:10px 0">Posts</a>
+<a href="notes.html" style="color:#8fa0ae;padding:10px 0">Notes</a>
+<a href="devlogs.html" style="color:#8fa0ae;padding:10px 0">Devlogs</a>
+<a href="about.html" aria-current="page" style="color:#e9eef3;padding:10px 0;box-shadow:inset 0 -1px 0 #34d399">About</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="display:flex;border:1px solid rgba(151,166,180,0.14);border-radius:8px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:0.72rem"><span style="padding:6px 9px;background:#131a22">EN</span><span style="padding:6px 9px;color:#8fa0ae">PT</span></div>
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;gap:8px;background:#34d399;color:#071a10;border-radius:12px;padding:10px 18px;font-weight:600;font-size:0.9rem;transition:box-shadow .4s">Follow</a>
+</div>
+</header>
+
+<section style="padding:clamp(56px,7vw,104px) clamp(20px,4vw,56px) 64px;max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+<h1 style="margin:0;max-width:1100px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(2.6rem,5.8vw,5.2rem);letter-spacing:-0.045em;line-height:0.98">I'm Vinícius. I build products solo and write down <span style="color:#34d399">what works.</span></h1>
+<div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.04em;color:#8fa0ae"><span>Senior full-stack engineer</span><span aria-hidden="true">·</span><span>Vila Velha, Brazil (UTC-3)</span><span aria-hidden="true">·</span><a href="#" style="display:inline-flex;align-items:center;gap:10px;color:#e9eef3"><span class="live"></span>Available for remote roles</a></div>
+</section>
+
+<div style="padding:0 clamp(20px,4vw,56px) 96px;max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:80px">
+
+<section style="display:flex;flex-wrap:wrap;gap:40px 72px;padding-top:48px;border-top:1px solid rgba(151,166,180,0.14)">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:20px;max-width:620px;font-size:1.1rem;line-height:1.75;color:#c9d3dc">
+<h2 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2rem;letter-spacing:-0.025em;color:#e9eef3">Why Signal exists</h2>
+<p style="margin:0">My portfolio shows the finished work. Signal is where the thinking goes: the decisions behind it, what broke, and what I'd do differently.</p>
+<p style="margin:0">I'm the technical co-founder and only engineer of Path Trader, I architected a no-code dashboard builder at Bird, and I make small 3D games for fun. Each of those keeps teaching me something worth writing down, so I do.</p>
+<p style="margin:0">Everything here is written in Markdown, in English and Portuguese, and readable by you or your AI assistant.</p>
+</div>
+<dl style="flex:1 1 320px;margin:0;display:flex;flex-direction:column;align-self:flex-start">
+<div style="display:flex;gap:24px;padding:16px 0;border-bottom:1px solid rgba(151,166,180,0.14)"><dt style="flex:0 0 120px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#8fa0ae;padding-top:3px">Now</dt><dd style="margin:0">Path Trader, a SaaS with ~70 customers</dd></div>
+<div style="display:flex;gap:24px;padding:16px 0;border-bottom:1px solid rgba(151,166,180,0.14)"><dt style="flex:0 0 120px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#8fa0ae;padding-top:3px">Before</dt><dd style="margin:0">Dashboard builder at Bird (Malloy, SolidJS, Vega)</dd></div>
+<div style="display:flex;gap:24px;padding:16px 0;border-bottom:1px solid rgba(151,166,180,0.14)"><dt style="flex:0 0 120px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#8fa0ae;padding-top:3px">Stack</dt><dd style="margin:0">TypeScript, React, Next.js, Node, Go, Postgres</dd></div>
+<div style="display:flex;gap:24px;padding:16px 0;border-bottom:1px solid rgba(151,166,180,0.14)"><dt style="flex:0 0 120px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#8fa0ae;padding-top:3px">Experience</dt><dd style="margin:0">6+ years · web, mobile, 3D games</dd></div>
+<div style="display:flex;gap:24px;padding:16px 0"><dt style="flex:0 0 120px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#8fa0ae;padding-top:3px">Languages</dt><dd style="margin:0">Português, English</dd></div>
+</dl>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:center;gap:18px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2rem;letter-spacing:-0.025em">What you'll find here</h2><span style="flex:1;height:1px;background:rgba(151,166,180,0.14)"></span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+<a href="home.html" class="card" style="display:flex;flex-direction:column;gap:14px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:28px;color:#e9eef3"><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px;align-self:flex-start">POST</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.35rem;letter-spacing:-0.015em">Deep dives</span><span style="color:#8fa0ae;line-height:1.6">Architecture, frontend craft and shipping AI-written code safely. 5–10 minutes.</span></a>
+<a href="notes.html" class="card" style="display:flex;flex-direction:column;gap:14px;border:1px solid rgba(52,211,153,0.28);border-radius:20px;background:#0d1a15;padding:28px;color:#e9eef3"><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#34d399;border:1px solid rgba(52,211,153,0.4);border-radius:999px;padding:4px 10px;align-self:flex-start">NOTE</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.35rem;letter-spacing:-0.015em">Short thoughts</span><span style="color:#8fa0ae;line-height:1.6">Opinions and TILs in a few lines. Under a minute.</span></a>
+<a href="devlogs.html" class="card" style="display:flex;flex-direction:column;gap:14px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:28px;color:#e9eef3"><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:4px 10px;align-self:flex-start">DEVLOG</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.35rem;letter-spacing:-0.015em">Build diaries</span><span style="color:#8fa0ae;line-height:1.6">Games and side projects, in parts, while they happen.</span></a>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px;max-width:520px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2rem;letter-spacing:-0.025em">How it's made</h2>
+<p style="margin:0;color:#8fa0ae;line-height:1.7;font-size:1.05rem">One Markdown file per transmission. Next.js turns them into pages, share cards and a Markdown copy for AI assistants at build time. No CMS, no database.</p>
+</div>
+<div style="flex:1 1 420px;border-radius:14px;overflow:hidden;background:#070a0e;border:1px solid rgba(52,211,153,0.22);font-family:'JetBrains Mono',monospace;font-size:0.82rem;line-height:1.8">
+<div style="display:flex;align-items:center;gap:6px;padding:10px 16px;border-bottom:1px solid rgba(151,166,180,0.12)" aria-hidden="true"><span style="width:10px;height:10px;border-radius:50%;background:#3a434d"></span><span style="width:10px;height:10px;border-radius:50%;background:#3a434d"></span><span style="width:10px;height:10px;border-radius:50%;background:#3a434d"></span></div>
+<pre style="margin:0;padding:16px 20px;overflow-x:auto;color:#e8edf2"><span style="color:#35d49a">$</span> tree content/en
+content/en
+├── 014-shipping-a-saas-solo.md   <span style="color:#8b9caa">post</span>
+├── 013-commit-skyline.md         <span style="color:#8b9caa">post</span>
+├── 012-ci-hot-take.md            <span style="color:#8b9caa">note</span>
+└── 011-dig-to-japan-part-2.md    <span style="color:#8b9caa">devlog</span></pre>
+</div>
+</section>
+
+<section style="border-top:1px solid rgba(151,166,180,0.14);padding-top:56px;display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-end;justify-content:space-between">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-0.045em;line-height:0.95">Say hi<span style="color:#34d399">.</span></h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;background:#34d399;color:#071a10;border-radius:12px;padding:14px 26px;font-weight:600;font-size:0.95rem;transition:box-shadow .4s">Follow on LinkedIn</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 22px;font-weight:600;font-size:0.95rem">Email</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 22px;font-weight:600;font-size:0.95rem">GitHub</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 22px;font-weight:600;font-size:0.95rem">Portfolio</a>
+<a href="#" class="btn2" style="display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:13px 22px;font-weight:600;font-size:0.95rem">RSS</a>
+</div>
+</section>
+
+</div>
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px clamp(20px,4vw,56px);border-top:1px solid rgba(151,166,180,0.14);font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">
+<span>signal — a publication by Vinícius Albuquerque · written in Markdown</span>
+<a href="#" style="color:#8fa0ae">Portfolio → vinicius-albuquerque.com.br</a>
+</footer>
+</div>
+</body>
+</html>

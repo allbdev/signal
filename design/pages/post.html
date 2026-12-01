@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0e13}
+a{color:#e9eef3;text-decoration:none}a:hover{color:#34d399}
+a:focus-visible,button:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.il{text-decoration:underline!important;text-decoration-color:rgba(52,211,153,.5)!important;text-underline-offset:3px}
+.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 80px rgba(52,211,153,.10);border-color:rgba(52,211,153,.4)!important}
+.btn1:hover{box-shadow:0 8px 40px rgba(52,211,153,.45)}
+.btn2:hover{border-color:#34d399!important;color:#34d399!important}
+.nx:hover .na{transform:translateX(6px)}.na{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#0a0e13;color:#e9eef3;font-family:'Instrument Sans',system-ui,sans-serif">
+
+<header style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,4vw,56px);border-bottom:1px solid rgba(151,166,180,0.14)">
+<a href="home.html" aria-label="Signal home" style="display:flex;align-items:center;gap:12px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-0.03em">signal</span>
+</a>
+<div style="flex:1 1 200px;max-width:520px;height:2px;border-radius:2px;background:rgba(151,166,180,0.14);overflow:hidden" role="progressbar" aria-label="Reading progress" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100"><div style="width:34%;height:100%;background:#34d399"></div></div>
+<div style="display:flex;align-items:center;gap:10px">
+<a href="#" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#8fa0ae;padding:8px">PT</a>
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;background:#34d399;color:#071a10;border-radius:12px;padding:10px 18px;font-weight:600;font-size:0.9rem;transition:box-shadow .4s">Follow</a>
+</div>
+</header>
+
+<section style="padding:clamp(48px,6vw,88px) clamp(20px,4vw,56px) 0;max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px">
+<span aria-label="Transmission 14" style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(96px,12vw,180px);line-height:0.8;letter-spacing:-0.06em;color:#34d399">#014</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.06em;color:#8fa0ae;padding-bottom:6px"><span style="color:#34d399;border:1px solid rgba(52,211,153,0.5);border-radius:999px;padding:4px 10px">POST</span><span>Nov 24, 2026</span><span aria-hidden="true">·</span><span>9 min read</span><span aria-hidden="true">·</span><span>engineering, saas</span></div>
+</div>
+<h1 style="margin:0;max-width:1100px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(2.6rem,5.6vw,5rem);letter-spacing:-0.04em;line-height:0.98">Shipping a SaaS solo: what 540 merged PRs taught me</h1>
+<div style="border-radius:20px;overflow:hidden;border:1px solid rgba(151,166,180,0.14);height:clamp(240px,36vw,520px);background:#10151c;margin-top:20px"><img src="../assets/path-trader-dashboard.webp" alt="Path Trader analytics dashboard" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+</section>
+
+<article style="padding:64px clamp(20px,4vw,56px) 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center">
+<div style="width:100%;max-width:680px;display:flex;flex-direction:column;gap:24px;font-size:1.0625rem;line-height:1.75;color:#c9d3dc">
+
+<aside aria-label="Key takeaways" style="border:1px solid rgba(52,211,153,0.28);background:#0d1a15;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<h2 style="margin:0;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#34d399">Key takeaways</h2>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#e9eef3;border:1px solid rgba(151,166,180,0.2);border-radius:8px;padding:7px 11px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy as LinkedIn post</button>
+</div>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#e9eef3;font-size:1rem;line-height:1.6">
+<li style="display:flex;gap:14px"><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#34d399;padding-top:0.15em">01</span><span>With no reviewer, CI is the reviewer. Make it strict.</span></li>
+<li style="display:flex;gap:14px"><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#34d399;padding-top:0.15em">02</span><span>Small PRs and one-click rollback turn deploys into a non-event.</span></li>
+<li style="display:flex;gap:14px"><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#34d399;padding-top:0.15em">03</span><span>Add feature flags on day one, not in year two.</span></li>
+</ol>
+</aside>
+
+<p style="margin:16px 0 0;font-size:1.2rem;line-height:1.7;color:#e9eef3">I'm the only engineer on a SaaS with around 70 paying customers. No reviewer, no QA, no on-call rotation. Here's the setup that lets me merge daily anyway.</p>
+
+<h2 style="margin:24px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.9rem;letter-spacing:-0.025em;line-height:1.15;color:#e9eef3">The pipeline is the reviewer</h2>
+<p style="margin:0">Everything lives in one repository, so there's one pipeline and <a href="#" class="il" style="color:#e9eef3">one deploy</a>. It runs on every push to every branch, and scripts like <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#131a22;border:1px solid rgba(151,166,180,0.14);border-radius:6px;padding:2px 6px;color:#e9eef3">pnpm db:reset</code> make any state reproducible in seconds.</p>
+
+<div style="border-radius:14px;overflow:hidden;background:#070a0e;border:1px solid rgba(52,211,153,0.22);font-family:'JetBrains Mono',monospace;font-size:0.82rem;line-height:1.8">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid rgba(151,166,180,0.12)">
+<span style="color:#8b9caa;font-size:0.75rem">.github/workflows/ci.yml</span>
+<button type="button" style="all:unset;cursor:pointer;color:#8b9caa;font-size:0.72rem;padding:4px 8px;border:1px solid rgba(151,166,180,0.16);border-radius:6px">Copy</button>
+</div>
+<pre style="margin:0;padding:16px 20px;overflow-x:auto;color:#e8edf2"><code><span style="color:#8b9caa"># Nothing merges red.</span>
+jobs:
+  verify:
+    steps:
+      - run: <span style="color:#35d49a">pnpm lint &amp;&amp; pnpm typecheck</span>
+      - run: <span style="color:#35d49a">pnpm test --coverage</span>
+      - run: <span style="color:#35d49a">pnpm e2e --project=smoke</span></code></pre>
+</div>
+
+<aside style="border-radius:16px;background:#131a22;border:1px solid rgba(151,166,180,0.14);padding:20px 24px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#34d399"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#34d399"></span>Note</div>
+<p style="margin:0;font-size:1rem;line-height:1.65">Smoke E2E runs against the Vercel preview, not localhost. It catches env and edge-runtime bugs a local run never sees.</p>
+</aside>
+</div>
+
+<figure style="width:100%;max-width:1040px;margin:72px 0;padding:56px 0;border-top:1px solid rgba(151,166,180,0.14);border-bottom:1px solid rgba(151,166,180,0.14);display:flex;flex-direction:column;gap:28px">
+<blockquote style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.08;letter-spacing:-0.035em;color:#e9eef3"><span style="color:#34d399">“</span>The pipeline isn't there to slow me down. It's the colleague who never gets tired of saying no.<span style="color:#34d399">”</span></blockquote>
+<figcaption style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.04em;color:#8fa0ae">#014 · signal</span>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;color:#e9eef3;border:1px solid rgba(151,166,180,0.14);border-radius:10px;padding:9px 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="m21 15-5-5L5 21"></path></svg>Share quote as image</button>
+</figcaption>
+</figure>
+
+<div style="width:100%;max-width:680px;display:flex;flex-direction:column;gap:24px;font-size:1.0625rem;line-height:1.75;color:#c9d3dc">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.9rem;letter-spacing:-0.025em;line-height:1.15;color:#e9eef3">Deploys you don't think about</h2>
+<p style="margin:0">About 56 production deploys so far. The ritual is boring on purpose: merge only when the preview is green, run backwards-compatible migrations first, watch errors for fifteen minutes, and roll back without debate.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+<li style="display:flex;gap:14px"><span aria-hidden="true" style="flex:none;width:6px;height:6px;border-radius:50%;background:#34d399;margin-top:0.72em"></span><span>Every PR small enough to revert without thinking.</span></li>
+<li style="display:flex;gap:14px"><span aria-hidden="true" style="flex:none;width:6px;height:6px;border-radius:50%;background:#34d399;margin-top:0.72em"></span><span>AI writes many first drafts. CI decides what ships.</span></li>
+</ul>
+</div>
+
+<section aria-label="Share" style="width:100%;max-width:1040px;margin-top:80px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:clamp(24px,4vw,40px);box-sizing:border-box;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center">
+<div aria-hidden="true" style="flex:1 1 300px;max-width:420px;aspect-ratio:1200/630;border-radius:12px;border:1px solid rgba(151,166,180,0.14);background:#0a0e13;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:3.2rem;line-height:0.8;letter-spacing:-0.06em;color:#34d399">#014</span><svg width="16" height="16" viewBox="0 0 22 22"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg></div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:-0.02em;line-height:1.1">Shipping a SaaS solo: what 540 merged PRs taught me</div>
+</div>
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.6rem;letter-spacing:-0.02em">Pass the signal on</h2>
+<p style="margin:0;color:#8fa0ae;line-height:1.65">If this was useful, share it. The card on the left is what people see in their feed.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;background:#34d399;color:#071a10;border-radius:12px;padding:12px 20px;font-weight:600;font-size:0.92rem;transition:box-shadow .4s">Share on LinkedIn</a>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:11px 18px;font-weight:600;font-size:0.92rem">Copy link</button>
+<button type="button" class="btn2" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:11px 18px;font-weight:600;font-size:0.92rem">Download card</button>
+</div>
+</div>
+</section>
+
+<nav aria-label="More transmissions" style="width:100%;max-width:1040px;margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+<a href="post.html" class="card nx" style="display:flex;flex-direction:column;gap:14px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;padding:28px;color:#e9eef3">
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">← Previous · #013</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-0.02em;line-height:1.2">Building a 3D skyline from my real git history</span>
+</a>
+<a href="home.html" class="card nx" style="display:flex;flex-direction:column;gap:14px;border:1px solid rgba(52,211,153,0.28);border-radius:20px;padding:28px;color:#e9eef3;background:#0d1a15">
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#34d399">Next up</span>
+<span style="display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-0.02em;line-height:1.2">#015 is on its way. Follow to catch it. <span class="na" style="color:#34d399">→</span></span>
+</a>
+</nav>
+</article>
+
+<footer style="margin-top:96px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px clamp(20px,4vw,56px);border-top:1px solid rgba(151,166,180,0.14);font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">
+<span>signal — a publication by Vinícius Albuquerque · <a href="#" style="color:#8fa0ae">view as Markdown</a></span>
+<a href="#" style="color:#8fa0ae">Portfolio → vinicius-albuquerque.com.br</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — Devlogs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0e13}
+a{color:#e9eef3;text-decoration:none}a:hover{color:#34d399}
+a:focus-visible,button:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 80px rgba(52,211,153,.10);border-color:rgba(52,211,153,.4)!important}
+.shot img{transition:transform 1s cubic-bezier(.22,1,.36,1)}.card:hover .shot img{transform:scale(1.04)}
+.btn1:hover{box-shadow:0 8px 40px rgba(52,211,153,.45)}
+.btn2:hover{border-color:#34d399!important;color:#34d399!important}
+.live{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399}
+.live::after{content:'';position:absolute;inset:0;border-radius:50%;background:#34d399;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#0a0e13;color:#e9eef3;font-family:'Instrument Sans',system-ui,sans-serif">
+<header style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,4vw,56px);border-bottom:1px solid rgba(151,166,180,0.14)">
+<a href="home.html" aria-label="Signal home" style="display:flex;align-items:center;gap:12px">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-0.03em">signal</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">by Vinícius Albuquerque</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 28px;font-size:0.92rem;font-weight:500">
+<a href="home.html" style="color:#8fa0ae;padding:10px 0">All</a>
+<a href="home.html" style="color:#8fa0ae;padding:10px 0">Posts</a>
+<a href="notes.html" style="color:#8fa0ae;padding:10px 0">Notes</a>
+<a href="devlogs.html" aria-current="page" style="color:#e9eef3;padding:10px 0;box-shadow:inset 0 -1px 0 #34d399">Devlogs</a>
+<a href="about.html" style="color:#8fa0ae;padding:10px 0">About</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="display:flex;border:1px solid rgba(151,166,180,0.14);border-radius:8px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:0.72rem"><span style="padding:6px 9px;background:#131a22">EN</span><span style="padding:6px 9px;color:#8fa0ae">PT</span></div>
+<a href="#" class="btn1" style="display:inline-flex;align-items:center;gap:8px;background:#34d399;color:#071a10;border-radius:12px;padding:10px 18px;font-weight:600;font-size:0.9rem;transition:box-shadow .4s">Follow</a>
+</div>
+</header>
+
+<section style="padding:clamp(56px,7vw,104px) clamp(20px,4vw,56px) 40px;max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(3.5rem,9vw,8rem);letter-spacing:-0.05em;line-height:0.88">Devlogs<span style="color:#34d399">.</span></h1>
+<div style="flex:0 1 460px;display:flex;flex-direction:column;gap:16px;padding-bottom:10px">
+<p style="margin:0;font-size:1.1rem;line-height:1.7;color:#8fa0ae">The messy middle. Build diaries for games and side projects, written in parts while they happen, dead ends included.</p>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.04em;color:#8fa0ae">3 series · 5 parts</div>
+</div>
+</section>
+
+<div style="padding:0 clamp(20px,4vw,56px) 96px;max-width:1328px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:72px">
+
+<section aria-label="Dig to Japan with a Spoon" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;overflow:hidden">
+<div style="min-height:300px;background:#131a22"><img src="../assets/dig-title.webp" alt="Dig to Japan with a Spoon title screen" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:40px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2.2rem;letter-spacing:-0.025em;line-height:1.05">Dig to Japan with a Spoon</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae"><span style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:5px 12px"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;border:1px solid #8fa0ae;box-sizing:border-box"></span>In development</span><span>2 parts · updated Oct 14</span></div>
+<p style="margin:0;color:#8fa0ae;line-height:1.65">A 3D browser game about digging straight through a real-scale Earth with the worst possible tool.</p>
+<a href="#" class="btn2" style="align-self:flex-start;display:inline-flex;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:11px 20px;font-weight:600;font-size:0.9rem;margin-top:4px">Start from part 1</a>
+</div>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;padding-top:28px">
+<span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:6px;height:1px;background:rgba(52,211,153,0.35)"></span>
+<a href="post.html" class="card" style="position:relative;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:24px;color:#e9eef3">
+<span aria-hidden="true" style="position:absolute;left:24px;top:-28px;width:12px;height:12px;border-radius:50%;background:#34d399;border:3px solid #0a0e13"></span>
+<span style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae"><span>Part 1 · #006</span><span>Sep 2</span></span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.015em;line-height:1.25">Digging through a real-scale Earth</span>
+</a>
+<a href="post.html" class="card" style="position:relative;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;padding:24px;color:#e9eef3">
+<span aria-hidden="true" style="position:absolute;left:24px;top:-28px;width:12px;height:12px;border-radius:50%;background:#34d399;border:3px solid #0a0e13"></span>
+<span style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae"><span>Part 2 · #011</span><span>Oct 14</span></span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.015em;line-height:1.25">Fossils, chopsticks and the outer core</span>
+</a>
+<div style="position:relative;display:flex;flex-direction:column;gap:12px;border:1px dashed rgba(151,166,180,0.22);border-radius:20px;padding:24px">
+<span aria-hidden="true" style="position:absolute;left:24px;top:-28px;width:12px;height:12px;border-radius:50%;background:#0a0e13;border:1px solid #8fa0ae;box-sizing:border-box"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">Part 3 · next</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:-0.015em;line-height:1.25;color:#8fa0ae">Coming when the spoon reaches Japan</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Shave the Capybara" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border:1px solid rgba(151,166,180,0.14);border-radius:20px;background:#10151c;overflow:hidden">
+<div style="min-height:280px;background:#131a22"><img src="../assets/capybara-title.webp" alt="Shave the Capybara title screen" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:40px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:2.2rem;letter-spacing:-0.025em;line-height:1.05">Shave the Capybara</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae"><span style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(52,211,153,0.5);background:rgba(52,211,153,0.08);color:#e9eef3;border-radius:999px;padding:5px 12px"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#34d399"></span>Shipped</span><span>2 parts · updated Aug 18</span></div>
+<p style="margin:0;color:#8fa0ae;line-height:1.65">A cozy little game about a very patient capybara. From weekend prototype to something people actually play.</p>
+<a href="#" class="btn2" style="align-self:flex-start;display:inline-flex;border:1px solid rgba(151,166,180,0.14);border-radius:12px;padding:11px 20px;font-weight:600;font-size:0.9rem;margin-top:4px">Read the series</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Building Signal" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;border:1px dashed rgba(151,166,180,0.22);border-radius:20px;padding:40px">
+<svg width="72" height="72" viewBox="0 0 22 22" aria-hidden="true" style="flex:none"><rect x="1" y="13" width="4" height="8" rx="1" fill="#34d399"></rect><rect x="9" y="7" width="4" height="14" rx="1" fill="#34d399"></rect><rect x="17" y="1" width="4" height="20" rx="1" fill="#34d399"></rect></svg>
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.6rem;letter-spacing:-0.02em">Building Signal, in public</h2>
+<p style="margin:0;color:#8fa0ae;line-height:1.65">The blog you're reading, built from Markdown files. Part 1 covers why it's its own app and not a page on my portfolio.</p>
+</div>
+<span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae;border:1px solid rgba(151,166,180,0.14);border-radius:999px;padding:6px 12px">1 part · Dec 2026</span>
+</section>
+
+</div>
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px clamp(20px,4vw,56px);border-top:1px solid rgba(151,166,180,0.14);font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.04em;color:#8fa0ae">
+<span>signal — a publication by Vinícius Albuquerque · written in Markdown</span>
+<a href="#" style="color:#8fa0ae">Portfolio → vinicius-albuquerque.com.br</a>
+</footer>
+</div>
+</body>
+</html>
