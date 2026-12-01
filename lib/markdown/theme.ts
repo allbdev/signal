@@ -21,5 +21,7 @@ export const signalTheme: ThemeRegistrationRaw = {
       settings: { foreground: MINT },
     },
     { scope: ["constant.numeric", "constant.language"], settings: { foreground: MINT } },
+    // Keys and tags stay neutral so only values glow, as in the design's terminal blocks.
+    { scope: ["entity.name.tag", "support.type.property-name", "meta.object-literal.key"], settings: { foreground: TEXT } },
   ],
 };
