@@ -35,7 +35,7 @@ const towers = Object.entries(days).map(([day, list]) => ({
 
 Each tower is a scaled box, and all of them share one `InstancedMesh`. That's one draw call for the whole skyline instead of hundreds.
 
-![A 3D skyline of green towers, one per day, with 3,076 commits in the last 12 months](/images/commit-skyline.webp "The skyline: one tower per day, drag to rotate, hover a day")
+![An animated 3D skyline of green towers, one per day, with 3,076 commits in the last 12 months](/images/commit-skyline.gif "The skyline: one tower per day, drag to rotate, hover a day")
 
 > Performance work on the web is mostly deciding what the browser doesn't have to do.
 

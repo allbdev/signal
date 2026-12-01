@@ -35,7 +35,7 @@ const towers = Object.entries(days).map(([day, list]) => ({
 
 Cada torre é uma caixa escalada, e todas compartilham um único `InstancedMesh`. É uma única chamada de desenho para o skyline inteiro, em vez de centenas.
 
-![Um skyline 3D de torres verdes, uma por dia, com 3.076 commits nos últimos 12 meses](/images/commit-skyline.webp "O skyline: uma torre por dia, arraste para girar, passe o mouse sobre um dia")
+![Um skyline 3D animado de torres verdes, uma por dia, com 3.076 commits nos últimos 12 meses](/images/commit-skyline.gif "O skyline: uma torre por dia, arraste para girar, passe o mouse sobre um dia")
 
 > Performance na web é, na maior parte, decidir o que o navegador não precisa fazer.
 
