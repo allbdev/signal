@@ -6,7 +6,8 @@ These override the global defaults in `~/.claude/CLAUDE.md`. Also read `AGENTS.m
 ## Git
 
 - **Work on `main` and push to `main`.** No feature branches or PRs unless asked. This repo opts in to committing and
-  pushing automatically once work is verified.
+  pushing automatically once work is verified. `git push origin main` is pre-approved for every agent in
+  `.claude/settings.json`; use exactly that command (never force-push).
 - **Run the `security-audit` skill before every push.** Fix what it finds (or record why not) before pushing.
 - **Small, logical commits.** One concern per commit (a feature, its tests, a fix, a refactor), each leaving the tree
   building. Never bundle unrelated changes.
