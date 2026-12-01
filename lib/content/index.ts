@@ -7,6 +7,10 @@ import type { Series, SeriesWithParts, Transmission, TransmissionType } from "./
 
 export const CONTENT_DIR = path.join(process.cwd(), "content");
 
+// Content is only read while prerendering, so it must not be traced into the
+// server bundle. The ignore hints stop Turbopack from tracing the whole repo.
+const join = (...parts: string[]) => path.join(/*turbopackIgnore: true*/ ...parts);
+
 /** Drafts are visible in `next dev` and hidden in production builds. */
 const includeDrafts = process.env.NODE_ENV === "development";
 
@@ -29,13 +33,13 @@ function readMarkdownFiles(dir: string): string[] {
 export function loadLocale(locale: Locale, dir = CONTENT_DIR): LocaleContent {
   const cached = dir === CONTENT_DIR ? cache.get(locale) : undefined;
   if (cached) return cached;
-  const localeDir = path.join(dir, locale);
-  const seriesDir = path.join(localeDir, "series");
+  const localeDir = join(dir, locale);
+  const seriesDir = join(localeDir, "series");
   const series = readMarkdownFiles(seriesDir).map((file) =>
-    parseSeries(fs.readFileSync(path.join(seriesDir, file), "utf8"), file, locale),
+    parseSeries(fs.readFileSync(join(seriesDir, file), "utf8"), file, locale),
   );
   const all = readMarkdownFiles(localeDir).map((file) =>
-    parseTransmission(fs.readFileSync(path.join(localeDir, file), "utf8"), file, locale),
+    parseTransmission(fs.readFileSync(join(localeDir, file), "utf8"), file, locale),
   );
   validateCollection(all, series);
   const transmissions = sortTransmissions(includeDrafts ? all : withoutDrafts(all));
