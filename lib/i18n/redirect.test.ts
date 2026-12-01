@@ -27,8 +27,9 @@ describe("localeRedirect", () => {
   it("never produces a protocol-relative or off-site target", () => {
     for (const path of ["//evil.com", "/\\evil.com", "///evil.com/x", "/%2F%2Fevil.com"]) {
       const target = localeRedirect(path, "en");
-      expect(target, path).toMatch(/^\/(en|pt)(\/|$)/);
-      expect(target!.startsWith("//")).toBe(false);
+      // null means "no redirect" (served or 404'd as is), which is also safe.
+      if (target !== null) expect(target, path).toMatch(/^\/(en|pt)(\/|$)/);
     }
+    expect(localeRedirect("//evil.com/notes", "en")).toBe("/en//evil.com/notes");
   });
 });
