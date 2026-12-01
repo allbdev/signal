@@ -89,7 +89,7 @@ export function transmissionMarkdown(t: Transmission, dict: Dictionary, series?:
   return lines.join("\n");
 }
 
-/** /llms.txt: an index of every transmission's Markdown twin, per language. */
+/** /llms.txt: what Signal is, its listing pages, and every transmission's Markdown twin, per language. */
 export function buildLlmsTxt(byLocale: { locale: Locale; dict: Dictionary; items: Transmission[] }[]): string {
   const en = byLocale.find((l) => l.locale === "en")?.dict ?? byLocale[0].dict;
   const out = [
@@ -97,15 +97,32 @@ export function buildLlmsTxt(byLocale: { locale: Locale; dict: Dictionary; items
     "",
     `> ${en.meta.siteDescription}`,
     "",
-    `Signal is written by ${site.author}, a senior full-stack engineer. Every transmission is available as plain Markdown at the links below. Portfolio: ${site.links.portfolio}`,
+    `Signal is written by ${site.author}, a senior full-stack engineer, in English and Brazilian Portuguese. Every page has a plain Markdown twin: add \`.md\` to any page URL, send \`Accept: text/markdown\`, or use the links below. The full text of everything is at ${absoluteUrl("/llms-full.txt")}. Portfolio: ${site.links.portfolio}`,
     "",
   ];
   for (const { locale, dict, items } of byLocale) {
     out.push(`## ${dict.feed.title}`, "");
+    out.push(`- [${dict.meta.homeTitle}](${absoluteUrl(routes.pageMarkdown(locale))}): ${dict.meta.siteDescription}`);
+    for (const page of ["posts", "notes", "devlogs"] as const) {
+      out.push(`- [${dict[page].title}](${absoluteUrl(routes.pageMarkdown(locale, page))}): ${dict[page].intro}`);
+    }
+    out.push(`- [${dict.about.title}](${absoluteUrl(routes.pageMarkdown(locale, "about"))}): ${dict.about.why[0]}`);
     for (const t of items) {
       out.push(`- [${displayTitle(t, dict)}](${absoluteUrl(routes.markdown(t))}): ${describe(t, 160)}`);
     }
     out.push("", `RSS: ${absoluteUrl(routes.rss(locale))}`, "");
+  }
+  return out.join("\n");
+}
+
+/** /llms-full.txt: every transmission's Markdown twin in one file, newest first, per language. */
+export function buildLlmsFullTxt(
+  byLocale: { locale: Locale; dict: Dictionary; items: Transmission[]; seriesOf: (t: Transmission) => SeriesWithParts | undefined }[],
+): string {
+  const en = byLocale.find((l) => l.locale === "en")?.dict ?? byLocale[0].dict;
+  const out = ["# Signal", "", `> ${en.meta.siteDescription}`, "", `By ${site.author}. Index: ${absoluteUrl("/llms.txt")}`, ""];
+  for (const { dict, items, seriesOf } of byLocale) {
+    for (const t of items) out.push("---", "", transmissionMarkdown(t, dict, seriesOf(t)).trimEnd(), "");
   }
   return out.join("\n");
 }

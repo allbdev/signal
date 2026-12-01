@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Transmission } from "@/lib/content/types";
 import en from "@/lib/i18n/dictionaries/en";
 import pt from "@/lib/i18n/dictionaries/pt";
-import { buildLlmsTxt, buildRss, cdata, displayTitle, escapeXml, rssDate, transmissionMarkdown } from "./feeds";
+import { buildLlmsFullTxt, buildLlmsTxt, buildRss, cdata, displayTitle, escapeXml, rssDate, transmissionMarkdown } from "./feeds";
 
 const post: Transmission = {
   locale: "en",
@@ -101,5 +101,26 @@ describe("buildLlmsTxt", () => {
     expect(txt).toContain("](https://signal.vinicius-albuquerque.com.br/md/pt/012-note)");
     expect(txt).toContain("## Signal (Português)");
     expect(txt).toContain("RSS: https://signal.vinicius-albuquerque.com.br/pt/rss.xml");
+  });
+  it("links the listing pages and the full-text file", () => {
+    const txt = buildLlmsTxt([{ locale: "en", dict: en, items: [post] }]);
+    expect(txt).toContain("](https://signal.vinicius-albuquerque.com.br/md/en): ");
+    expect(txt).toContain("- [Posts](https://signal.vinicius-albuquerque.com.br/md/en/posts): ");
+    expect(txt).toContain("- [About](https://signal.vinicius-albuquerque.com.br/md/en/about): ");
+    expect(txt).toContain("https://signal.vinicius-albuquerque.com.br/llms-full.txt");
+  });
+});
+
+describe("buildLlmsFullTxt", () => {
+  it("concatenates every Markdown twin in both languages", () => {
+    const txt = buildLlmsFullTxt([
+      { locale: "en", dict: en, items: [post, note], seriesOf: () => undefined },
+      { locale: "pt", dict: pt, items: [{ ...note, locale: "pt" }], seriesOf: () => undefined },
+    ]);
+    expect(txt.startsWith("# Signal\n")).toBe(true);
+    expect(txt.match(/^---$/gm)).toHaveLength(3);
+    expect(txt).toContain("# Ship & <test>\n");
+    expect(txt).toContain("Body text.");
+    expect(txt).toContain("# Nota #012: A short note.");
   });
 });
