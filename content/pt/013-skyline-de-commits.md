@@ -6,10 +6,10 @@ date: 2026-11-12
 excerpt: commits.json entra, torres instanciadas saem, 60fps no celular.
 tldr:
   - Agregue os commits no build. O navegador só deve desenhar.
-  - Uma malha instanciada ganha de milhares de malhas, sempre.
+  - Uma malha instanciada ganha de centenas de malhas, sempre.
   - Teste no celular mais lento que você tiver antes de dar como pronto.
 linkedin: |
-  Transformei cinco anos do meu histórico do git em uma cidade 3D. Uma torre por dia, altura = commits.
+  Transformei os últimos 12 meses do meu histórico do git em uma cidade 3D. Uma torre por dia, altura = commits.
 
   O truque para manter 60fps no celular: agregar no build, desenhar tudo com uma única malha instanciada e testar no aparelho mais lento que você tiver.
 
@@ -33,9 +33,9 @@ const towers = Object.entries(days).map(([day, list]) => ({
 
 ## Uma malha, muitas torres
 
-Cada torre é uma caixa escalada, e todas compartilham um único `InstancedMesh`. É uma única chamada de desenho para o skyline inteiro, em vez de milhares.
+Cada torre é uma caixa escalada, e todas compartilham um único `InstancedMesh`. É uma única chamada de desenho para o skyline inteiro, em vez de centenas.
 
-![Torres instanciadas a partir do commits.json](/images/path-trader-dashboard.webp "Provisório: o skyline vai ganhar a própria captura de tela")
+![Um skyline 3D de torres verdes, uma por dia, com 3.076 commits nos últimos 12 meses](/images/commit-skyline.webp "O skyline: uma torre por dia, arraste para girar, passe o mouse sobre um dia")
 
 > Performance na web é, na maior parte, decidir o que o navegador não precisa fazer.
 
