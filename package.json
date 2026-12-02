@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "gray-matter": "^4.0.3",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "hast-util-to-string": "^3.0.1",
