@@ -1,0 +1,27 @@
+name: Publish scheduled
+
+# The site is static and only builds transmissions dated today or earlier
+# (America/Sao_Paulo). Rebuilding production daily just after midnight there
+# makes future-dated transmissions go live on their date without a push.
+
+on:
+  schedule:
+    - cron: "5 3 * * *" # 00:05 in São Paulo (UTC-3)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Vercel production deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Set the VERCEL_DEPLOY_HOOK repository secret (Vercel → Settings → Git → Deploy Hooks, branch main)."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$DEPLOY_HOOK" > /dev/null
