@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { adjacent, groupSeries, paginate, sortTransmissions, topTags, validateCollection, withoutDrafts } from "./collection";
+import { adjacent, groupSeries, paginate, published, sortTransmissions, todayIn, topTags, validateCollection } from "./collection";
 import { loadLocale } from "./index";
 import { countWords, parseFilename, parseSeries, parseTransmission, readingMinutes } from "./parse";
 import type { Series, Transmission } from "./types";
@@ -18,8 +18,7 @@ function t(partial: Partial<Transmission> & { number: number }): Transmission {
     date: "2026-01-01",
     tldr: [],
     tags: [],
-    draft: false,
-    body: "b",
+      body: "b",
     readingMinutes: 1,
     ...partial,
   };
@@ -72,8 +71,7 @@ describe("parseTransmission", () => {
       date: "2026-11-24",
       tags: ["engineering", "saas"],
       tldr: ["one"],
-      draft: false,
-      body: "Hello world.",
+        body: "Hello world.",
       readingMinutes: 1,
       locale: "en",
     });
@@ -131,10 +129,28 @@ describe("parseSeries", () => {
 });
 
 describe("collection helpers", () => {
-  it("sorts newest first and drops drafts", () => {
-    const items = [t({ number: 1 }), t({ number: 3, draft: true }), t({ number: 2 })];
+  it("sorts newest first", () => {
+    const items = [t({ number: 1 }), t({ number: 3 }), t({ number: 2 })];
     expect(sortTransmissions(items).map((i) => i.number)).toEqual([3, 2, 1]);
-    expect(withoutDrafts(items).map((i) => i.number)).toEqual([1, 2]);
+  });
+
+  it("publishes transmissions dated today or earlier and holds back later ones", () => {
+    const items = [
+      t({ number: 1, date: "2026-12-03" }),
+      t({ number: 2, date: "2026-12-04" }),
+      t({ number: 3, date: "2026-12-05" }),
+      t({ number: 4, date: "2027-01-01" }),
+    ];
+    expect(published(items, "2026-12-04").map((i) => i.number)).toEqual([1, 2]);
+    expect(published(items, "2027-01-01").map((i) => i.number)).toEqual([1, 2, 3, 4]);
+  });
+
+  it("reads today's date in the publishing time zone, not UTC", () => {
+    // 02:30 UTC on Dec 5 is still Dec 4 in São Paulo (UTC-3).
+    const now = new Date("2026-12-05T02:30:00Z");
+    expect(todayIn("America/Sao_Paulo", now)).toBe("2026-12-04");
+    expect(todayIn("UTC", now)).toBe("2026-12-05");
+    expect(todayIn("America/Sao_Paulo", new Date("2026-12-05T03:00:00Z"))).toBe("2026-12-05");
   });
 
   it("validates duplicate numbers, unknown series, duplicate parts and dangling relations", () => {
@@ -193,7 +209,7 @@ describe("collection helpers", () => {
 });
 
 describe("loadLocale", () => {
-  it("reads transmissions and series from disk, newest first, without drafts", () => {
+  it("reads transmissions and series from disk, newest first, holding back scheduled ones", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "signal-content-"));
     fs.mkdirSync(path.join(dir, "en", "series"), { recursive: true });
     fs.writeFileSync(path.join(dir, "en", "series", "dig.md"), "---\ntitle: Dig\nstatus: shipped\n---\nGame.");
@@ -202,12 +218,13 @@ describe("loadLocale", () => {
       path.join(dir, "en", "002-b.md"),
       post("number: 2\ntype: devlog\ntitle: B\ndate: 2026-01-02\nseries: dig\npart: 1"),
     );
-    fs.writeFileSync(path.join(dir, "en", "003-c.md"), post("number: 3\ntype: note\ndate: 2026-01-03\ndraft: true"));
+    fs.writeFileSync(path.join(dir, "en", "003-c.md"), post("number: 3\ntype: note\ndate: 2026-01-03"));
     fs.writeFileSync(path.join(dir, "en", "README.txt"), "ignored");
 
-    const { transmissions, series: s } = loadLocale("en", dir);
+    const { transmissions, series: s } = loadLocale("en", dir, "2026-01-02");
     expect(transmissions.map((x) => x.number)).toEqual([2, 1]);
     expect(s.map((x) => x.id)).toEqual(["dig"]);
+    expect(loadLocale("en", dir, null).transmissions.map((x) => x.number)).toEqual([3, 2, 1]);
     fs.rmSync(dir, { recursive: true });
   });
 });

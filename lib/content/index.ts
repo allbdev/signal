@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { locales, type Locale } from "@/lib/i18n/config";
-import { adjacent, byType, groupSeries, sortTransmissions, validateCollection, withoutDrafts } from "./collection";
+import { site } from "@/lib/site";
+import { adjacent, byType, groupSeries, published, sortTransmissions, todayIn, validateCollection } from "./collection";
 import { parseSeries, parseTransmission } from "./parse";
 import type { Series, SeriesWithParts, Transmission, TransmissionType } from "./types";
 
@@ -11,8 +12,14 @@ export const CONTENT_DIR = path.join(process.cwd(), "content");
 // server bundle. The ignore hints stop Turbopack from tracing the whole repo.
 const join = (...parts: string[]) => path.join(/*turbopackIgnore: true*/ ...parts);
 
-/** Drafts are visible in `next dev` and hidden in production builds. */
-const includeDrafts = process.env.NODE_ENV === "development";
+/**
+ * The date a transmission must have reached to be built, or `null` to build everything.
+ * `next dev` shows scheduled (future-dated) transmissions; builds only include those dated today or earlier
+ * in `site.timeZone`, so a scheduled one appears with the first build on its date.
+ */
+export function publishCutoff(): string | null {
+  return process.env.NODE_ENV === "development" ? null : todayIn(site.timeZone);
+}
 
 interface LocaleContent {
   transmissions: Transmission[];
@@ -30,7 +37,8 @@ function readMarkdownFiles(dir: string): string[] {
     .sort();
 }
 
-export function loadLocale(locale: Locale, dir = CONTENT_DIR): LocaleContent {
+/** Every transmission on disk, scheduled ones included, validated together. */
+function readLocale(locale: Locale, dir: string): LocaleContent {
   const cached = dir === CONTENT_DIR ? cache.get(locale) : undefined;
   if (cached) return cached;
   const localeDir = join(dir, locale);
@@ -42,10 +50,15 @@ export function loadLocale(locale: Locale, dir = CONTENT_DIR): LocaleContent {
     parseTransmission(fs.readFileSync(join(localeDir, file), "utf8"), file, locale),
   );
   validateCollection(all, series);
-  const transmissions = sortTransmissions(includeDrafts ? all : withoutDrafts(all));
-  const content = { transmissions, series };
+  const content = { transmissions: sortTransmissions(all), series };
   if (dir === CONTENT_DIR) cache.set(locale, content);
   return content;
+}
+
+/** Transmissions dated on or before `cutoff` (all of them when it is `null`), newest first, plus series. */
+export function loadLocale(locale: Locale, dir = CONTENT_DIR, cutoff: string | null = publishCutoff()): LocaleContent {
+  const { transmissions, series } = readLocale(locale, dir);
+  return { transmissions: cutoff === null ? transmissions : published(transmissions, cutoff), series };
 }
 
 export function getTransmissions(locale: Locale, type?: TransmissionType): Transmission[] {

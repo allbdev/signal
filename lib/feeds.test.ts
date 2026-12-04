@@ -14,7 +14,6 @@ const post: Transmission = {
   excerpt: "Excerpt",
   tldr: ["One", "Two"],
   tags: ["saas"],
-  draft: false,
   body: "Body text.",
   readingMinutes: 1,
 };

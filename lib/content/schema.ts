@@ -34,7 +34,6 @@ export const frontmatterSchema = z
     series: z.string().regex(/^[a-z0-9-]+$/).optional(),
     part: z.number().int().positive().optional(),
     related: z.number().int().positive().optional(),
-    draft: z.boolean().default(false),
   })
   .strict()
   .superRefine((data, ctx) => {

@@ -13,7 +13,6 @@ const base: Transmission = {
   date: "2026-11-24",
   tldr: [],
   tags: [],
-  draft: false,
   body: "Body",
   readingMinutes: 9,
 };

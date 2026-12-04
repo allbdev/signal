@@ -9,10 +9,12 @@ describe("content/", () => {
     for (const locale of locales) expect(loadLocale(locale).transmissions.length).toBeGreaterThan(0);
   });
 
-  it("has the same transmissions and series in every locale", () => {
-    const [first, ...rest] = locales.map((l) => loadLocale(l));
+  it("has the same transmissions, publish dates and series in every locale", () => {
+    // Scheduled ones included: a translation with another date would go live on a different day.
+    const [first, ...rest] = locales.map((l) => loadLocale(l, undefined, null));
+    const shape = (t: { number: number; type: string; date: string }) => [t.number, t.type, t.date];
     for (const other of rest) {
-      expect(other.transmissions.map((t) => [t.number, t.type])).toEqual(first.transmissions.map((t) => [t.number, t.type]));
+      expect(other.transmissions.map(shape)).toEqual(first.transmissions.map(shape));
       expect(other.series.map((s) => s.id).sort()).toEqual(first.series.map((s) => s.id).sort());
     }
   });

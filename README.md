@@ -19,7 +19,7 @@ Next.js 16 (App Router, fully static), TypeScript, Tailwind CSS 4, `gray-matter`
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000 (drafts are visible in dev)
+pnpm dev          # http://localhost:3000 (scheduled transmissions are visible in dev)
 pnpm test         # logic tests
 pnpm lint
 pnpm typecheck
@@ -57,9 +57,13 @@ tags: [engineering, saas]
 series: dig-to-japan       # devlogs only
 part: 2                    # devlogs only
 related: 6                 # optional, links another transmission
-draft: true                # hidden from production builds
 ---
 ```
+
+`date` is also the publish date: a transmission dated in the future is scheduled. Builds include only transmissions
+dated today or earlier in `America/Sao_Paulo` (`site.timeZone`), and `.github/workflows/publish.yml` rebuilds
+production every day just after midnight there, so a scheduled one goes live on its date without another push. Both
+translations must share the date.
 
 Frontmatter is validated at build time. Unknown fields, a number that doesn't match the filename, a missing title or
 translation, an unknown series or a dangling `related` all fail the build with a message that names the file.

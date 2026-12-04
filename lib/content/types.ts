@@ -25,7 +25,6 @@ export interface Transmission {
   part?: number;
   /** Number of a related transmission, rendered as a linked card. */
   related?: number;
-  draft: boolean;
   /** Markdown body without frontmatter. */
   body: string;
   readingMinutes: number;

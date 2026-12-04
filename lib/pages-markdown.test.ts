@@ -22,7 +22,6 @@ const post: Transmission = {
   excerpt: "The pipeline is the reviewer.",
   tldr: [],
   tags: ["saas"],
-  draft: false,
   body: "Long body.",
   readingMinutes: 7,
 };

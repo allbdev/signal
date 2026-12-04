@@ -5,8 +5,14 @@ export function sortTransmissions(items: Transmission[]): Transmission[] {
   return [...items].sort((a, b) => b.number - a.number);
 }
 
-export function withoutDrafts(items: Transmission[]): Transmission[] {
-  return items.filter((t) => !t.draft);
+/** Transmissions dated on or before `today` (YYYY-MM-DD). Later dates are scheduled and stay hidden. */
+export function published(items: Transmission[], today: string): Transmission[] {
+  return items.filter((t) => t.date <= today);
+}
+
+/** The calendar date (YYYY-MM-DD) at `now` in `timeZone`. */
+export function todayIn(timeZone: string, now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
 export function byType(items: Transmission[], type: TransmissionType): Transmission[] {
