@@ -1,7 +1,7 @@
 ---
 number: 22
 type: note
-date: 2026-12-11
+date: 2026-12-05
 tags: [til]
 ---
 
